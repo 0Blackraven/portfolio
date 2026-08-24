@@ -49,7 +49,7 @@ export function Hero() {
             <a href="#projects" className="text-sm font-bold font-mono uppercase tracking-widest hover:text-muted-foreground transition-colors">
               [ Works ]
             </a>
-            <a href="https://drive.google.com/file/d/1y59u46H8__2HEyEUbxDZdQTkW1SRsOmF/view?usp=drive_link" target="blank" className="text-sm font-bold font-mono uppercase tracking-widest hover:text-muted-foreground transition-colors">
+            <a href="https://drive.google.com/file/d/113WKIjgOW3mhK95vi0EF1UupfVwouVqa/view?usp=sharing" target="blank" className="text-sm font-bold font-mono uppercase tracking-widest hover:text-muted-foreground transition-colors">
               [ Resume ]
             </a>
           </motion.div>
