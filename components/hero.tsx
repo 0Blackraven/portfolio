@@ -3,6 +3,13 @@
 import { motion } from "framer-motion"
 
 export function Hero() {
+
+  let resumeLink = process.env.VITE_RESUME_LINK;
+
+  if (resumeLink === undefined){
+    resumeLink = "";
+  }
+
   return (
     <section id="hero" aria-labelledby="hero-title" className="min-h-screen flex flex-col justify-center relative overflow-hidden pt-20">
 
@@ -49,7 +56,7 @@ export function Hero() {
             <a href="#projects" className="text-sm font-bold font-mono uppercase tracking-widest hover:text-muted-foreground transition-colors">
               [ Works ]
             </a>
-            <a href="https://drive.google.com/file/d/113WKIjgOW3mhK95vi0EF1UupfVwouVqa/view?usp=sharing" target="blank" className="text-sm font-bold font-mono uppercase tracking-widest hover:text-muted-foreground transition-colors">
+            <a href={resumeLink} target="blank" className="text-sm font-bold font-mono uppercase tracking-widest hover:text-muted-foreground transition-colors">
               [ Resume ]
             </a>
           </motion.div>
