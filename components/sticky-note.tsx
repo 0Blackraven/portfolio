@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { GithubIcon, ExternalLinkIcon } from "@/components/ui/icons";
+import { sendIdeaMail } from "@/lib/sendIdeaMail";
 
 interface StickyNoteProps {
   id: string | number;
@@ -42,6 +43,7 @@ export function StickyNote({
   isCustomNote = false,
 }: StickyNoteProps) {
   const [text, setText] = useState(content);
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -58,6 +60,26 @@ export function StickyNote({
     const newContent = e.target.value;
     setText(newContent);
     onChange?.(id, newContent);
+  };
+
+  const handleKeyDown = async (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (isCustomNote && e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      if (!text.trim() || status === "sending") return;
+      setStatus("sending");
+      const res = await sendIdeaMail(text);
+      if (res.success) {
+        setStatus("success");
+      } else {
+        setStatus("error");
+      }
+    }
+  };
+
+  const resetCustomCard = () => {
+    setText("");
+    onChange?.(id, "");
+    setStatus("idle");
   };
 
   return (
@@ -125,19 +147,37 @@ export function StickyNote({
               {isCustomNote && !text && (
                 <div className="absolute inset-0 top-12 pointer-events-none flex items-center justify-center p-4">
                   <p className="font-handwriting text-lg md:text-xl text-black/30 text-center animate-pulse">
-                    suggest and i can build...
+                    suggest and i can build...<br/>
+                    (use shift + enter for new line)
                   </p>
                 </div>
               )}
 
-              <textarea
-                ref={textareaRef}
-                value={text}
-                onChange={handleContentChange}
-                readOnly={readOnly}
-                className="w-full flex-1 bg-transparent border-none outline-none resize-none font-handwriting text-lg md:text-xl text-[#2b2b2b]"
-                onClick={(e) => e.stopPropagation()}
-              />
+              {isCustomNote && (status === "success" || status === "error") ? (
+                <div className="flex-1 flex flex-col items-center justify-center gap-4">
+                  <p className="font-handwriting text-2xl text-[#2b2b2b] text-center">
+                    {status === "success" ? "Thanks for the idea!" : "Sorry, try again."}
+                  </p>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); resetCustomCard(); }}
+                    className="w-10 h-10 rounded-full border border-black/20 flex items-center justify-center hover:bg-black/5 transition-colors"
+                  >
+                    ✓
+                  </button>
+                </div>
+              ) : (
+                <textarea
+                  ref={textareaRef}
+                  value={text}
+                  onChange={handleContentChange}
+                  onKeyDown={handleKeyDown}
+                  readOnly={readOnly}
+                  disabled={status === "sending"}
+                  className="w-full flex-1 bg-transparent border-none outline-none resize-none font-handwriting text-lg md:text-xl text-[#2b2b2b]"
+                  onClick={(e) => e.stopPropagation()}
+                  placeholder={isCustomNote ? "suggest and i can build..." : "Write something..."}
+                />
+              )}
             </div>
           ) : (
             <div className="flex-1 overflow-hidden pointer-events-none flex items-center justify-center">
