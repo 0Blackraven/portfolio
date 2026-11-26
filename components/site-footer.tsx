@@ -2,8 +2,8 @@ import { GithubIcon, InstaIcon, LinkedinIcon, XIcon } from "@/components/ui/icon
 
 export function SiteFooter() {
   return (
-    <footer className="border-t">
-      <div className="container mx-auto px-[6%] py-8 flex flex-col space-y-4 md:flex-row md:space-y-0 text-sm text-muted-foreground flex items-center justify-between">
+    <footer className="border-t border-foreground">
+      <div className="container mx-auto px-5 md:px-8 py-8 flex flex-col space-y-4 md:flex-row md:space-y-0 text-sm text-muted-foreground flex items-center justify-between">
         <p>
           Built with <span className="font-mono">Next.js</span> by Joydeep Das
         </p>

@@ -22,21 +22,22 @@ const childFade: Variants = {
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 pb-20 md:pb-32">
-      <motion.div
-        className="container mx-auto px-5 md:px-8 space-y-10 md:space-y-16"
-        variants={staggerContainer}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-80px" }}
-      >
-        <motion.h2
-          id="contact-title"
-          className="sekuya-regular text-4xl md:text-5xl lg:text-6xl uppercase tracking-tighter text-foreground border-b border-foreground pb-8"
-          variants={childFade}
+    <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 border-t border-foreground">
+      <div className="container mx-auto px-5 md:px-8 py-16 md:py-32">
+        <motion.div
+          className="space-y-12 md:space-y-16"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
         >
-          Let&apos;s talk.
-        </motion.h2>
+          <motion.h2
+            id="contact-title"
+            className="sekuya-regular text-4xl md:text-5xl lg:text-6xl uppercase tracking-tighter text-foreground border-b border-foreground pb-8"
+            variants={childFade}
+          >
+            Let&apos;s talk.
+          </motion.h2>
         
         <motion.div className="grid md:grid-cols-2 gap-12 md:gap-16" variants={childFade}>
           <div className="space-y-8 md:space-y-12">
@@ -55,7 +56,8 @@ export function Contact() {
             <ContactForm/>
           </div>
         </motion.div>
-      </motion.div>
+        </motion.div>
+      </div>
     </section>
   )
 }

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { MyHamburger } from "./ui/hamburger";
 
-const sections = ["About", "Projects", "Contact"];
+const sections = ["About", "Projects", "Skills", "Contact"];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);

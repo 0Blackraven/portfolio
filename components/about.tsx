@@ -30,7 +30,7 @@ const childFade: Variants = {
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-20 border-y border-foreground">
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-20 border-t border-foreground">
       <div className="container mx-auto px-5 md:px-8 py-16 md:py-32">
         <div className="grid md:grid-cols-12 gap-12 md:gap-24 items-start">
           

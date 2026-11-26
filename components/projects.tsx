@@ -4,43 +4,8 @@ import { GithubIcon, ExternalLinkIcon } from "@/components/ui/icons";
 import Image from "next/image";
 import { useState } from "react";
 import { motion, Variants } from "framer-motion";
-
-const projects = [
-  {
-    index: 1,
-    title: "Codenames",
-    description: "A clone of the famous team vs team guessing game",
-    image: "/codenames.png",
-    gitlink: "https://github.com/0Blackraven/codenames",
-    deployedLink: "https://codename-olive.vercel.app/",
-    tech: ["React.js", "Tailwind", "TypeScript", "Node.js", "Socket.io"],
-  },
-  {
-    index: 2,
-    title: "RLox Interpreter",
-    description: "A Tree-Walk Interpreter in Rust",
-    image: "/Screenshot 2026-06-11 105643.png",
-    gitlink: "https://github.com/0Blackraven/MyInterpreter",
-    tech: ["Rust", "Crossterm"],
-  },
-  {
-    index: 3,
-    title: "Web Scrapper",
-    description: "A webscrapper built in Go",
-    image: "/Screenshot 2026-06-11 105806.png",
-    gitlink: "https://github.com/0Blackraven/webscrapper",
-    tech: ["Go", "Redis", "Goquery"],
-  },
-  {
-    index: 4,
-    title: "Moshi Moshi",
-    description: "A website design using GSAP animations",
-    image: "/Screenshot 2026-07-08 132820.png",
-    gitlink: "https://github.com/0Blackraven/MoshiMoshi",
-    deployedLink: "https://moshi-moshi-virid.vercel.app/",
-    tech: ["GSAP", "React"],
-  },
-];
+import { projects } from "./project-list";
+import Link from "next/link";
 
 const headingReveal: Variants = {
   hidden: { opacity: 0, y: 48 },
@@ -58,12 +23,12 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="scroll-mt-20 pb-10 "
+      className="scroll-mt-20 border-t border-foreground"
     >
-      <div className="container mx-auto px-5 md:px-8 space-y-8 md:space-y-10">
+      <div className="container mx-auto px-5 md:px-8 py-16 md:py-32 space-y-12">
         <motion.h2
           id="projects-title"
-          className="sekuya-regular text-4xl md:text-5xl lg:text-6xl uppercase tracking-tighter text-foreground border-b border-foreground pb-8"
+          className="sekuya-regular text-4xl md:text-5xl lg:text-6xl uppercase tracking-tighter text-foreground border-b border-foreground pb-16"
           variants={headingReveal}
           initial="hidden"
           whileInView="visible"
@@ -80,7 +45,7 @@ export function Projects() {
             return (
               <motion.div
                 key={p.index}
-                className="group flex flex-col border-b border-foreground lg:border-b-0 lg:border-r last:border-r-0 last:border-b-0 p-4 md:p-0"
+                className="group flex flex-col border-b border-foreground lg:border-b-0 lg:border-r last:border-r-0 last:border-b-0 sm:[&:nth-child(2)]:border-r-0 lg:[&:nth-child(2)]:border-r"
                 onMouseEnter={() => setHovered(p.index)}
                 onMouseLeave={() => setHovered(null)}
                 initial={{ opacity: 0, y: 40 }}
@@ -162,6 +127,17 @@ export function Projects() {
               </motion.div>
             );
           })}
+        </div>
+
+        {/* View All Link */}
+        <div className="mt-4 flex justify-end">
+          <Link
+            href="/projects"
+            className="group flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors duration-300"
+          >
+            <span>View All Projects</span>
+            <span className="group-hover:translate-x-1 transition-transform">→</span>
+          </Link>
         </div>
       </div>
     </section>
